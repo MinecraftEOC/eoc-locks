@@ -261,11 +261,14 @@ public final class LocksEvents
 			if(matching.isEmpty())
 				return;
 			event.setUseBlock(Result.DENY);
+			List<Lockable> removable = matching.stream().filter(lockable -> !lockable.lock.isRemovalProtected()).collect(Collectors.toList());
+			if(removable.isEmpty())
+				return;
 			world.playSound(null, pos, SoundEvents.ENTITY_ITEM_BREAK, SoundCategory.BLOCKS, 0.8f, 0.8f + world.rand.nextFloat() * 0.4f);
 			player.swingArm(EnumHand.MAIN_HAND);
 			if(world.isRemote)
 				return;
-			for(Lockable lockable : matching)
+			for(Lockable lockable : removable)
 			{
 				world.spawnEntity(new EntityItem(world, (double) pos.getX() + 0.5d, (double) pos.getY() + 0.5d, (double) pos.getZ() + 0.5d, lockable.stack));
 				handler.remove(lockable.networkID);

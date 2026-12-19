@@ -1,0 +1,60 @@
+# Creative tabs
+itemGroup.locks=Locks
+
+# Items
+item.locks.spring.name=Spring
+item.locks.wood_lock_mechanism.name=Деревянный запорный механизм
+item.locks.iron_lock_mechanism.name=Железный запорный механизм
+item.locks.steel_lock_mechanism.name=Стальной запорный механизм
+item.locks.wood_lock.name=Деревянный замок
+item.locks.iron_lock.name=Железный замок
+item.locks.steel_lock.name=Стальной замок
+item.locks.gold_lock.name=Позолоченный замок
+item.locks.diamond_lock.name=Замок со сложным механизмом
+item.locks.wood_lock_pick.name=Отмычка с заколкой для волос
+item.locks.iron_lock_pick.name=Отмычка
+item.locks.steel_lock_pick.name=Стальная отмычка
+item.locks.gold_lock_pick.name=Золотая отмычка
+item.locks.diamond_lock_pick.name=Алмазная отмычка
+item.locks.key.name=Ключ
+item.locks.master_key.name=Мастер ключ
+item.locks.key_blank.name=Пустой ключ
+item.locks.key_ring.name=Ключница
+
+# Enchantments
+enchantment.locks.shocking=Shocking
+enchantment.locks.shocking.desc=Shocks thieves that fail to pick the lock
+enchantment.locks.sturdy=Sturdy
+enchantment.locks.sturdy.desc=Reduces the strength of lock picks
+enchantment.locks.complexity=Complexity
+enchantment.locks.complexity.desc=Makes the lock too complex to pick with lower tier lock picks
+
+# Death Mesages
+death.attack.locks.shock=%1$s was electrocuted after failing to pick an enchanted lock
+death.attack.locks.shock.player=%1$s was electrocuted by an enchanted lock whilst simultaneously picking it and fighting off %2$s
+
+
+# GUIs
+locks.gui.lockpicking.title=Вскрытие замков
+locks.gui.lockpicking.open=Нажмите `ESC` чтобы открыть
+
+# Subtitles
+locks.subtitle.key_ring=Keys jingle
+locks.subtitle.lock.close=Lock clicks
+locks.subtitle.lock.open=Key turned in lock
+locks.subtitle.lock.rattle=Lock rattles
+locks.subtitle.pin.fail=Pin clacks hollowly
+locks.subtitle.pin.match=Pin clicks lightly
+locks.subtitle.shock=Sudden electric zap
+
+# Tooltips
+locks.tooltip.id=§fID: %s
+locks.tooltip.length=§f§oПозволяет запирать двери и сундуки
+locks.tooltip.resistance.weak=
+locks.tooltip.resistance.strong=
+locks.tooltip.resistance.supreme=
+locks.tooltip.strength=§f§oПозволяет вскрывать замки
+
+# Status messages
+locks.status.locked=
+locks.status.too_complex=Этот замок слишком сложен для такой отмычки

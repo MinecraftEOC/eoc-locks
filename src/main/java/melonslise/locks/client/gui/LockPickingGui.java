@@ -25,7 +25,6 @@ import melonslise.locks.client.gui.sprite.action.WaitAction;
 import melonslise.locks.common.container.LockPickingContainer;
 import melonslise.locks.common.init.LocksNetworks;
 import melonslise.locks.common.network.toserver.CheckPinPacket;
-import mezz.jei.api.gui.IAdvancedGuiHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.renderer.GlStateManager;

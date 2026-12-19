@@ -144,7 +144,13 @@ public class LockableHandler implements ILockableHandler
 		if(this.world.isRemote || !(o instanceof Lockable))
 			return;
 		Lockable lockable = (Lockable) o;
-		LocksUtil.sendToTrackingPlayers(lockable.box, new UpdateLockablePacket(lockable.networkID, lockable.lock.isLocked()), world);
+		lockable.box.containedChunksTo((x, z) ->
+		{
+			if(LocksUtil.hasChunk(this.world, x, z))
+				this.world.getChunkFromChunkCoords(x, z).markDirty();
+			return null;
+		}, false);
+		LocksUtil.sendToTrackingPlayers(lockable.box, new UpdateLockablePacket(lockable.networkID, lockable.lock.isLocked(), lockable.lock.isRemovalProtected()), world);
 	}
 
 	@Override

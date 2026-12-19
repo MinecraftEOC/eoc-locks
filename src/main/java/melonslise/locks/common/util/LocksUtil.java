@@ -147,7 +147,7 @@ public final class LocksUtil
 		return nbt;
 	}
 
-	public static final String KEY_ID = "id", KEY_LENGTH = "length", KEY_OLD_CODE = "code", KEY_OLD_COMBINATION = "combination", KEY_LOCKED = "locked";
+	public static final String KEY_ID = "id", KEY_LENGTH = "length", KEY_OLD_CODE = "code", KEY_OLD_COMBINATION = "combination", KEY_LOCKED = "locked", KEY_REMOVAL_PROTECTED = "removalProtected";
 
 	/**
 	 * Reads a lock as a consecutive integer, byte and boolean from the given compound NBT.
@@ -157,7 +157,7 @@ public final class LocksUtil
 	{
 		int id = nbt.hasUniqueId(KEY_ID) ? ThreadLocalRandom.current().nextInt() : nbt.getInteger(KEY_ID);
 		int length = nbt.hasKey(KEY_LENGTH) ? nbt.getByte(KEY_LENGTH) : nbt.hasKey(KEY_OLD_CODE) ? nbt.getByteArray(KEY_OLD_CODE).length : nbt.getByteArray(KEY_OLD_COMBINATION).length;
-		return new Lock(id, length, nbt.getBoolean(KEY_LOCKED));
+		return new Lock(id, length, nbt.getBoolean(KEY_LOCKED), nbt.getBoolean(KEY_REMOVAL_PROTECTED));
 	}
 
 	/**
@@ -169,6 +169,7 @@ public final class LocksUtil
 		nbt.setInteger(KEY_ID, lock.id);
 		nbt.setByte(KEY_LENGTH, (byte) lock.combination.length);
 		nbt.setBoolean(KEY_LOCKED, lock.locked);
+		nbt.setBoolean(KEY_REMOVAL_PROTECTED, lock.removalProtected);
 		return nbt;
 	}
 
@@ -244,22 +245,23 @@ public final class LocksUtil
 	}
 
 	/**
-	 * Reads a lock as a consecutive integer, byte and boolean from the given buffer. Does not include the lock's combination.
+	 * Reads a lock as a consecutive integer, byte and two booleans from the given buffer. Does not include the lock's combination.
 	 */
 	public static Lock readLockFromBuffer(ByteBuf buf)
 	{
-		return new Lock(buf.readInt(), (int) buf.readByte(), buf.readBoolean());
+		return new Lock(buf.readInt(), (int) buf.readByte(), buf.readBoolean(), buf.readBoolean());
 	}
 	
 
 	/**
-	 * Writes a lock as a consecutive integer, byte and boolean to the given buffer. Does not include the lock's combination.
+	 * Writes a lock as a consecutive integer, byte and two booleans to the given buffer. Does not include the lock's combination.
 	 */
 	public static void writeLockToBuffer(ByteBuf buf, Lock lock)
 	{
 		buf.writeInt(lock.id);
 		buf.writeByte((int) lock.getLength());
 		buf.writeBoolean(lock.isLocked());
+		buf.writeBoolean(lock.isRemovalProtected());
 	}
 
 	public static ItemStack readItemStackFromBuffer(ByteBuf buf)

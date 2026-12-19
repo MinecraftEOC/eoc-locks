@@ -12,13 +12,15 @@ public class UpdateLockablePacket implements IMessage
 	// Expandable
 	private int networkID;
 	private boolean locked;
+	private boolean removalProtected;
 
 	public UpdateLockablePacket() {}
 
-	public UpdateLockablePacket(int networkID, boolean locked)
+	public UpdateLockablePacket(int networkID, boolean locked, boolean removalProtected)
 	{
 		this.networkID = networkID;
 		this.locked = locked;
+		this.removalProtected = removalProtected;
 	}
 
 	@Override
@@ -26,6 +28,7 @@ public class UpdateLockablePacket implements IMessage
 	{
 		this.networkID = buf.readInt();
 		this.locked = buf.readBoolean();
+		this.removalProtected = buf.readBoolean();
 	}
 
 	@Override
@@ -33,6 +36,7 @@ public class UpdateLockablePacket implements IMessage
 	{
 		buf.writeInt(this.networkID);
 		buf.writeBoolean(this.locked);
+		buf.writeBoolean(this.removalProtected);
 	}
 
 	public static class Handler implements IMessageHandler<UpdateLockablePacket, IMessage>
@@ -47,7 +51,9 @@ public class UpdateLockablePacket implements IMessage
 				@Override
 				public void run()
 				{
-					mc.world.getCapability(LocksCapabilities.LOCKABLE_HANDLER, null).getLoaded().get(pkt.networkID).lock.setLocked(pkt.locked);
+					melonslise.locks.common.util.Lock lock = mc.world.getCapability(LocksCapabilities.LOCKABLE_HANDLER, null).getLoaded().get(pkt.networkID).lock;
+					lock.setLocked(pkt.locked);
+					lock.setRemovalProtected(pkt.removalProtected);
 				}
 			});
 			return null;
